@@ -1,6 +1,6 @@
 # Documentação da API
 
-A API do projeto **Nova Corrente** possui endpoints para cadastro de materiais, serviços e consumos, além de recursos para visualização de consumo e recomendação de estoque.
+A API do projeto desemvolvido para empresa **Nova Corrente** possui endpoints para cadastro de materiais, serviços e consumos, além de recursos para visualização de consumo e recomendação de estoque.
 
 ## Cadastro
 
