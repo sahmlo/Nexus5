@@ -1,0 +1,540 @@
+/* Nova Corrente — estilos
+   Paleta original mantida: azul-marinho escuro + azul #3b82f6 */
+
+/* ===== Cores (troque aqui para mudar o tema) ===== */
+:root {
+  --bg: #0a0e1a;
+  --surface: #1a1f2e;
+  --surface-2: #0f1420;
+  --line: rgba(59, 130, 246, .18);
+  --text: #e4e7eb;
+  --muted: #94a3b8;
+  --primary: #3b82f6;
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+  --radius: 12px;
+  --logo-word: #f8fafc;
+  --logo-dark: #64748b;
+  --logo-light: #dbeafe;
+}
+
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --surface: #fff;
+  --surface-2: #f8fafc;
+  --line: #dbe3ee;
+  --text: #0f172a;
+  --muted: #64748b;
+  --logo-word: #0f172a;
+  --logo-dark: #1e3a8a;
+  --logo-light: #f8fafc;
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font: 15px/1.5 Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--bad);
+  font-size: 14px;
+}
+
+/* ===== Botões e campos ===== */
+.btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+}
+
+.btn:hover {
+  background: var(--surface-2);
+}
+
+.btn:active {
+  transform: scale(.97);
+}
+
+.btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn.primary:hover {
+  filter: brightness(1.1);
+}
+
+.btn.danger {
+  color: var(--bad);
+}
+
+.btn.small {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+input,
+select,
+textarea {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+  width: 100%;
+}
+
+/* ===== Logo Nexus5 ===== */
+.nexus-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--logo-word);
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.nexus-mark {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  filter: drop-shadow(0 5px 8px rgba(15, 23, 42, .18));
+}
+
+.mark-blue {
+  fill: #1d4ed8;
+}
+
+.mark-dark {
+  fill: var(--logo-dark);
+}
+
+.mark-light {
+  fill: var(--logo-light);
+}
+
+.nexus-logo-small {
+  gap: 8px;
+  font-size: 18px;
+}
+
+.nexus-logo-small .nexus-mark {
+  width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+}
+
+/* ===== Login ===== */
+.login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  background: radial-gradient(circle at 20% 0%, #14213f, var(--bg) 60%);
+}
+
+.login-card {
+  width: min(380px, 92vw);
+  display: grid;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.login-card h1 {
+  font-size: 28px;
+}
+
+.login-footer {
+  width: 100%;
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.login-footer b {
+  color: var(--text);
+  font-family: ui-monospace, monospace;
+}
+
+/* ===== Estrutura do app ===== */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background: var(--surface-2);
+  border-right: 1px solid var(--line);
+  padding: 20px 12px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex-shrink: 0;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 18px;
+  padding: 4px 12px 20px;
+}
+
+.brand small {
+  display: block;
+  font-weight: 400;
+  color: var(--primary);
+  font-size: 12px;
+}
+
+#nav {
+  display: grid;
+  gap: 2px;
+}
+
+#nav button {
+  text-align: left;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#nav button:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+#nav button.active {
+  background: rgba(59, 130, 246, .16);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar h2 {
+  font-size: 20px;
+  flex: 1;
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.menu-btn {
+  display: none;
+}
+
+.content {
+  padding: 28px;
+  display: grid;
+  gap: 20px;
+  flex: 1;
+  align-content: start;
+}
+
+.app-footer {
+  padding: 16px 28px;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+}
+
+/* ===== Cards, KPIs e grades ===== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.grid.wide {
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+}
+
+.kpi b {
+  display: block;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.row>label {
+  flex: 1;
+  min-width: 140px;
+}
+
+.empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ===== Tabelas ===== */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+td .btn {
+  margin-right: 4px;
+}
+
+/* ===== Selos de status ===== */
+.badge {
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.VERDE {
+  background: rgba(16, 185, 129, .16);
+  color: var(--ok);
+}
+
+.AMARELO {
+  background: rgba(245, 158, 11, .16);
+  color: var(--warn);
+}
+
+.VERMELHO {
+  background: rgba(239, 68, 68, .16);
+  color: var(--bad);
+}
+
+/* ===== Gráficos ===== */
+.bars {
+  display: grid;
+  gap: 10px;
+}
+
+.bar span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.bar i {
+  display: block;
+  height: 10px;
+  border-radius: 99px;
+  background: var(--primary);
+}
+
+svg.chart {
+  width: 100%;
+  height: auto;
+}
+
+svg .axis {
+  stroke: var(--line);
+}
+
+svg text {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+/* ===== Janela, aviso e chat ===== */
+dialog {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  width: min(440px, 92vw);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, .6);
+}
+
+dialog form {
+  display: grid;
+  gap: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 99px;
+  transition: .25s;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.chat {
+  display: grid;
+  gap: 10px;
+  max-height: 50vh;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+
+.msg {
+  padding: 10px 14px;
+  border-radius: 12px;
+  max-width: 85%;
+  background: var(--surface-2);
+  white-space: pre-line;
+}
+
+.msg.me {
+  background: var(--primary);
+  color: #fff;
+  justify-self: end;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+/* ===== Celular ===== */
+@media (max-width: 800px) {
+  .sidebar {
+    position: fixed;
+    z-index: 10;
+    transform: translateX(-100%);
+    transition: transform .25s;
+  }
+
+  .sidebar.open {
+    transform: none;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .topbar,
+  .content {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
